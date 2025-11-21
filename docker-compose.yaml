@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+
+  dbSqlServer:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mp_sqlserver
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA}
+      SA_PASSWORD: ${SA_PASSWORD}
+      MSSQL_PID: ${MSSQL_PID}
+    ports:
+      - "${PORT_DB}:1433"
+    volumes:
+      - sqlserverdata:/var/opt/mssql
+
+  backend:
+    build: ./apps/api
+    container_name: mp_backend
+    environment:
+      PORT: ${BACKEND_PORT}
+      DB_HOST: dbSqlServer
+      DB_USER: sa
+      DB_PASSWORD: ${SA_PASSWORD}
+      DB_NAME: DICRI
+    ports:
+      - "${BACKEND_PORT}:3000"
+    depends_on:
+      - dbSqlServer
+
+  frontend:
+    build:
+      context: ./apps/web
+      args:
+        VITE_API_URL: "/api"
+    container_name: mp_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  sqlserverdata:

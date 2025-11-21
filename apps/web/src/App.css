@@ -1,0 +1,19 @@
+.container {
+  height: 100%;
+}
+
+.sideBar{
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.nav-link{
+  display: flex;
+}
+
+.center-center{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
